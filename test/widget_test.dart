@@ -479,4 +479,32 @@ void main() {
     await tester.tap(resetBtn);
     await tester.pumpAndSettle();
   });
+
+  testWidgets('Team Portfolio renders all 4 members without overflow on 375x812 mobile',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(const ProviderScope(child: NagarNexApp()));
+    await tester.pumpAndSettle();
+
+    // Open Team Portfolio from Landing hero CTA (or footer pill inside shell)
+    final heroTeamBtn = find.text('Team Portfolio');
+    if (heroTeamBtn.evaluate().isNotEmpty) {
+      await tester.ensureVisible(heroTeamBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(heroTeamBtn);
+      await tester.pumpAndSettle();
+    } else {
+      await tester.tap(find.text('Team'));
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('Meet the Builders Behind NagarNex'), findsOneWidget);
+    expect(find.text('Mayur Solanki'), findsOneWidget);
+    expect(find.text('Surmila'), findsOneWidget);
+    expect(find.text('Azim Khan'), findsOneWidget);
+    expect(find.text('Farhan Sheikh'), findsOneWidget);
+  });
 }

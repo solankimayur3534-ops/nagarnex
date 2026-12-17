@@ -298,6 +298,19 @@ class PassportDrawer extends ConsumerWidget {
                             style: TextStyle(fontSize: 12)),
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                          context.go('/team');
+                        },
+                        icon: const Icon(Icons.groups_2_outlined, size: 16),
+                        label: const Text('Team Bytes Warrior Portfolio →',
+                            style: TextStyle(fontSize: 12)),
+                      ),
+                    ),
                   ],
                 ),
               ),

@@ -10,6 +10,7 @@ import 'screens/intake_screen.dart';
 import 'screens/landing_screen.dart';
 import 'screens/live_map_screen.dart';
 import 'screens/roadside_board_screen.dart';
+import 'screens/team_portfolio_screen.dart';
 import 'screens/ward_index_screen.dart';
 import 'widgets/nav_shell.dart';
 
@@ -68,6 +69,10 @@ final GoRouter _router = GoRouter(
         GoRoute(
           path: '/bi-dashboard',
           builder: (context, state) => const BiDashboardScreen(),
+        ),
+        GoRoute(
+          path: '/team',
+          builder: (context, state) => const TeamPortfolioScreen(),
         ),
       ],
     ),

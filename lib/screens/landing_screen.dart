@@ -174,6 +174,16 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                               ),
                             ),
                           ),
+                          TextButton(
+                            onPressed: () => context.go('/team'),
+                            child: const Text(
+                              'Team',
+                              style: TextStyle(
+                                color: Color(0xFFE2E8F0),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
                           TextButton.icon(
                             onPressed: _openJudgeTour,
                             icon: const Icon(Icons.play_circle_outline_rounded,
@@ -615,6 +625,23 @@ class _HeroCopy extends StatelessWidget {
               label: const Text(
                 '4-Step Judge Tour',
                 style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+            OutlinedButton.icon(
+              onPressed: () => context.go('/team'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                side: BorderSide(color: Colors.white.withValues(alpha: 0.4)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              icon: const Icon(Icons.groups_2_outlined),
+              label: const Text(
+                'Team Portfolio',
+                style: TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
           ],

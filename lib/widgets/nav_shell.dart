@@ -427,12 +427,44 @@ class _NavShellState extends ConsumerState<NavShell> {
                             fontSize: 11, color: AppColors.inkMuted),
                       ),
                     ),
-                    if (isDesktop)
+                    const SizedBox(width: 8),
+                    InkWell(
+                      onTap: () => context.go('/team'),
+                      borderRadius: BorderRadius.circular(10),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: currentRoute == '/team'
+                              ? AppColors.forest
+                              : AppColors.emeraldSoft,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: currentRoute == '/team'
+                                ? AppColors.forest
+                                : AppColors.emerald.withValues(alpha: 0.45),
+                          ),
+                        ),
+                        child: Text(
+                          'Team',
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w800,
+                            color: currentRoute == '/team'
+                                ? Colors.white
+                                : AppColors.forest,
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (isDesktop) ...[
+                      const SizedBox(width: 12),
                       const Text(
                         'Privacy & EXIF Policy  •  Open Civic Data (2026)',
                         style:
                             TextStyle(fontSize: 11, color: AppColors.inkMuted),
                       ),
+                    ],
                   ],
                 ),
               ),
